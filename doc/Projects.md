@@ -527,7 +527,14 @@ separate import and codegen phases first when their inputs have changed.
 
 ## Running the Wasm Demos on Linux
 
-The three demos explicitly disable all renderer injection capabilities at startup. Their shared Core startup also disables injection, retaining WASM DateTime, the existing en-US locale and direct OPFS filesystem services. Normal Exit/Force Exit followed by Reload preserves OPFS data while creating fresh application state. These pages have no injection controls or native Core host option.
+The three demos disable renderer DateTime, locale and filesystem injection in both
+the renderer capabilities and shared Core startup, retaining WASM DateTime, the
+existing en-US locale and direct OPFS filesystem services. Clipboard sharing is
+enabled separately when the browser supports it. The `remoteClipboard` checkbox
+or `?remoteClipboard=false` disables sharing and uses Core's in-memory fallback.
+Normal Exit/Force Exit followed by Reload preserves OPFS data while creating fresh
+application state. These pages have no DateTime, locale or filesystem injection
+controls or native Core host option.
 
 Emscripten **3.1.69** emits `app.mjs` and `app.wasm`; pthread workers load
 `app.mjs` itself. `copy-wasm.sh` requires these two files and requires a nonempty

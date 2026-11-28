@@ -540,10 +540,12 @@ For compatibility with the checked-in TypeScript and C++ implementations:
 
 `@gaclib-website/remote-protocol-wasm` supplies the same `IChannelClient` contract
 over an owned dedicated `wasm-worker.js`. It imports the selected `app.mjs`
-and calls its original default factory. Emscripten loads the adjacent `app.wasm`
-and `app.worker.js`; the latter starts pthreads and imports the adjacent module.
-Deploy all three matching generated files together. The application host then
-calls the `GacUIWasmApplication` Embind exports:
+and calls its original default factory. Emscripten loads the adjacent `app.wasm`.
+Current SDKs, including 3.1.69, start pthreads from `app.mjs` itself; older SDKs
+emit an adjacent `app.worker.js` that imports the module. Deploy the matching
+module and Wasm binary, plus the separate worker when emitted, without modifying
+the generated module. GacJS's `wasm-worker.js` hosts the application in either
+layout. The application host calls the `GacUIWasmApplication` Embind exports:
 
 ```typescript
 StartApplication(receiver: (kind: string, connectionId: number, data: string) => string, connectionCount: number): string;

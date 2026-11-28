@@ -54,8 +54,12 @@ export async function checkLocalServices(page) {
         injectDateTime: false,
         injectLocale: false,
         injectFileSystem: false,
+        injectClipboard: expect.any(Boolean),
     });
-    expect(wire.injections).toEqual([]);
+    const allowed = wire.connections[0].arguments.injectClipboard
+        ? ['InjectionRequestClipboard', 'InjectionUpdateClipboardFromCore']
+        : [];
+    expect(wire.injections.filter(message => !allowed.includes(message.name))).toEqual([]);
 }
 
 export const poll = callback => expect.poll(callback, { timeout: 15000 });
